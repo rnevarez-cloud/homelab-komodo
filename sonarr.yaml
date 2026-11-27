@@ -1,0 +1,29 @@
+services:
+  sonarr:
+    image: linuxserver/sonarr:latest
+    container_name: sonarr
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    ports:
+      - "30089:8989"
+    volumes:
+      - /k3s/sonarr:/config
+      - downloads:/downloads
+      - tv-shows:/tv_shows
+
+volumes:
+  downloads:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=192.168.1.136,nolock,soft,rw
+      device: ":/volume1/downloads"
+  tv-shows:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=192.168.1.136,nolock,soft,rw
+      device: ":/volume1/plex/tv_shows"
