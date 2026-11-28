@@ -41,7 +41,7 @@ services:
       TZ: "Etc/UTC"
       ENABLE_HISTORY: "true"
       PLEX_URL: "https://plex.nevarez.cloud/"
-      PLEX_TOKEN: "[[PLEX_TOKEN]]"
+      PLEX_TOKEN: "${PLEX_TOKEN}"
       PLEX_LIBRARY: "3"
     volumes:
       - /containers/tidarr:/shared
