@@ -29,6 +29,24 @@ services:
       - downloads:/downloads
       - movies:/movies
 
+tidarr:
+    image: cstaelen/tidarr
+    container_name: tidarr
+    restart: unless-stopped
+    ports:
+      - "8484:8484"
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Etc/UTC"
+      ENABLE_HISTORY: "true"
+      PLEX_URL: "https://plex.nevarez.cloud/"
+      PLEX_TOKEN: [[PLEX_TOKEN]]
+      PLEX_LIBRARY: "3"
+    volumes:
+      - /containers/tidarr:/shared
+      - music:/music
+
 volumes:
   downloads:
     driver: local
@@ -47,4 +65,10 @@ volumes:
     driver_opts:
       type: nfs
       o: addr=192.168.1.136,nolock,soft,rw
-      device: ":/volume1/plex/movies"    
+      device: ":/volume1/plex/movies"
+  music:
+      driver: local
+      driver_opts:
+        type: nfs
+        o: addr=192.168.1.136,rw,nolock,soft
+        device: ":/volume1/plex/music/"
