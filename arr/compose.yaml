@@ -27,7 +27,6 @@ services:
     volumes:
       - /containers/radarr:/config
       - downloads:/downloads
-      - tv-shows:/tv_shows
       - movies:/movies
 
 volumes:
