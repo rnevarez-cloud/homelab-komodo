@@ -8,9 +8,9 @@ services:
       - PGID=1000
       - TZ=Etc/UTC
     ports:
-      - "30089:8989"
+      - "8989:8989"
     volumes:
-      - /k3s/sonarr:/config
+      - /containers/sonarr:/config
       - downloads:/downloads
       - tv-shows:/tv_shows
 
