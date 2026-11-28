@@ -29,7 +29,7 @@ services:
       - downloads:/downloads
       - movies:/movies
 
-tidarr:
+  tidarr:
     image: cstaelen/tidarr
     container_name: tidarr
     restart: unless-stopped
