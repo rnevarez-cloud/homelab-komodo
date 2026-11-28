@@ -1,7 +1,7 @@
 services:
-  radarr:
-    image: linuxserver/radarr:latest
-    container_name: radarr
+  sonarr:
+    image: linuxserver/sonarr:latest
+    container_name: sonarr
     restart: unless-stopped
     environment:
       - PUID=1000
@@ -10,7 +10,7 @@ services:
     ports:
       - "8989:8989"
     volumes:
-      - /containers/radarr:/config
+      - /containers/sonarr:/config
       - downloads:/downloads
       - tv-shows:/tv_shows
 
