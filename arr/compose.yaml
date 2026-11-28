@@ -14,6 +14,22 @@ services:
       - downloads:/downloads
       - tv-shows:/tv_shows
 
+  radarr:
+    image: linuxserver/radarr:latest
+    container_name: radarr
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    ports:
+      - "7878:7878"
+    volumes:
+      - /containers/radarr:/config
+      - downloads:/downloads
+      - tv-shows:/tv_shows
+      - movies:/movies
+
 volumes:
   downloads:
     driver: local
@@ -27,3 +43,9 @@ volumes:
       type: nfs
       o: addr=192.168.1.136,nolock,soft,rw
       device: ":/volume1/plex/tv_shows"
+  movies:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=192.168.1.136,nolock,soft,rw
+      device: ":/volume1/plex/movies"    
