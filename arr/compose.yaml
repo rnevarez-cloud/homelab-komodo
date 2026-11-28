@@ -47,6 +47,22 @@ services:
       - /containers/tidarr:/shared
       - music:/music
 
+  bazarr:
+      image: linuxserver/bazarr
+      container_name: bazarr
+      restart: unless-stopped
+      stop_grace_period: 30s
+      environment:
+        - PUID=1000
+        - PGID=1000
+        - TZ=Etc/UTC
+      ports:
+        - "6767:6767"
+      volumes:
+        - /containers/bazarr:/config
+        - movies:/movies
+        - tv-shows:/tv_shows
+
 volumes:
   downloads:
     driver: local
