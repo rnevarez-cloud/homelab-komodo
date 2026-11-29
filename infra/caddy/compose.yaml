@@ -13,8 +13,16 @@ services:
       - "443:443/udp"
     volumes:
       - /containers/caddy:/config
-      - nfs-caddy-config:/etc/caddy
-      - nfs-caddy-data:/data
+      - type: volume
+        source: nfs-caddy-config
+        target: /etc/caddy
+        volume:
+          nocopy: true
+      - type: volume
+        source: nfs-caddy-data
+        target: /data
+        volume:
+          nocopy: true
 
 volumes:
   nfs-caddy-config:
