@@ -1,0 +1,19 @@
+services:
+  tunarr:
+    image: chrisbenincasa/tunarr:latest
+    container_name: tunarr
+    restart: unless-stopped
+    environment:
+      - TZ=Etc/UTC
+    ports:
+      - "8000:8000"
+    volumes:
+      - nfs-tunarr-config:/config/tunarr
+
+volumes:
+  nfs-tunarr-config:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=192.168.1.136,rw,nolock
+      device: ":/volume1/proxmox/tunarr/config"
