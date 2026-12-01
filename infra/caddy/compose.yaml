@@ -15,6 +15,25 @@ services:
       - /containers/caddy:/config
       - nfs-caddy-config:/etc/caddy
       - nfs-caddy-data:/data
+    user: "99:100"
+    tty: false
+    stdin_open: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+      - SYS_ADMIN
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m
+    pids_limit: 512
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
 volumes:
   nfs-caddy-config:

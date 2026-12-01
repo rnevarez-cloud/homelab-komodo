@@ -13,6 +13,25 @@ services:
       - /containers/sonarr:/config
       - downloads:/downloads
       - tv-shows:/tv_shows
+    user: "99:100"
+    tty: false
+    stdin_open: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+      - SYS_ADMIN
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m
+    pids_limit: 512
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
   radarr:
     image: linuxserver/radarr:latest
@@ -28,6 +47,25 @@ services:
       - /containers/radarr:/config
       - downloads:/downloads
       - movies:/movies
+    user: "99:100"
+    tty: false
+    stdin_open: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+      - SYS_ADMIN
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m
+    pids_limit: 512
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
   tidarr:
     image: cstaelen/tidarr
@@ -46,22 +84,60 @@ services:
     volumes:
       - /containers/tidarr:/shared
       - music:/music
+    user: "99:100"
+    tty: false
+    stdin_open: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+      - SYS_ADMIN
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m
+    pids_limit: 512
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
   bazarr:
-      image: linuxserver/bazarr
-      container_name: bazarr
-      restart: unless-stopped
-      stop_grace_period: 30s
-      environment:
-        - PUID=1000
-        - PGID=1000
-        - TZ=Etc/UTC
-      ports:
-        - "6767:6767"
-      volumes:
-        - /containers/bazarr:/config
-        - movies:/movies
-        - tv-shows:/tv_shows
+    image: linuxserver/bazarr
+    container_name: bazarr
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    ports:
+      - "6767:6767"
+    volumes:
+      - /containers/bazarr:/config
+      - movies:/movies
+      - tv-shows:/tv_shows
+    user: "99:100"
+    tty: false
+    stdin_open: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
+      - NET_ADMIN
+      - SYS_ADMIN
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m
+    pids_limit: 512
+    mem_limit: 2g
+    cpus: 2
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
 
 volumes:
   downloads:
