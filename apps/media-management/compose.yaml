@@ -13,7 +13,6 @@ services:
       - /containers/sonarr:/config
       - downloads:/downloads
       - tv-shows:/tv_shows
-    user: "99:100"
     tty: false
     stdin_open: false
     security_opt:
@@ -47,7 +46,6 @@ services:
       - /containers/radarr:/config
       - downloads:/downloads
       - movies:/movies
-    user: "99:100"
     tty: false
     stdin_open: false
     security_opt:
@@ -84,7 +82,6 @@ services:
     volumes:
       - /containers/tidarr:/shared
       - music:/music
-    user: "99:100"
     tty: false
     stdin_open: false
     security_opt:
@@ -119,7 +116,6 @@ services:
       - /containers/bazarr:/config
       - movies:/movies
       - tv-shows:/tv_shows
-    user: "99:100"
     tty: false
     stdin_open: false
     security_opt:

@@ -15,7 +15,6 @@ services:
       - /containers/caddy:/config
       - nfs-caddy-config:/etc/caddy
       - nfs-caddy-data:/data
-    user: "99:100"
     tty: false
     stdin_open: false
     security_opt:
