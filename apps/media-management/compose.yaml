@@ -146,7 +146,7 @@ services:
       - TZ=Etc/UTC
       - AUTO_UPDATE=true
     ports:
-      - "6767:6767"
+      - "9117:9117"
     volumes:
       - /containers/jackett:/config
       - movies:/movies
